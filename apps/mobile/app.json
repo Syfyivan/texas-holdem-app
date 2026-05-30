@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Holdem Table",
+    "slug": "holdem-table",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.syfyivan.holdemtable"
+    },
+    "android": {
+      "package": "com.syfyivan.holdemtable",
+      "adaptiveIcon": {
+        "backgroundColor": "#176342"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "extra": {
+      "defaultServerUrl": "http://localhost:4000"
+    }
+  }
+}
+

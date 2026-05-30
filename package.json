@@ -6,9 +6,10 @@
   "scripts": {
     "build": "pnpm -r build",
     "dev": "pnpm --filter @holdem/shared build && pnpm --filter @holdem/game-engine build && pnpm --parallel --filter @holdem/server --filter @holdem/web dev",
+    "dev:mobile": "pnpm --filter @holdem/shared build && pnpm --filter @holdem/game-engine build && pnpm --parallel --filter @holdem/server --filter @holdem/mobile dev",
     "lint": "pnpm typecheck",
     "test": "pnpm --filter @holdem/game-engine test",
-    "typecheck": "pnpm --filter @holdem/shared build && pnpm --filter @holdem/game-engine build && pnpm --filter @holdem/server typecheck && pnpm --filter @holdem/web typecheck"
+    "typecheck": "pnpm --filter @holdem/shared build && pnpm --filter @holdem/game-engine build && pnpm --filter @holdem/server typecheck && pnpm --filter @holdem/web typecheck && pnpm --filter @holdem/mobile typecheck"
   },
   "devDependencies": {
     "@types/node": "^22.15.24",

@@ -1,0 +1,27 @@
+{
+  "name": "@holdem/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "android": "expo start --android",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "dev": "expo start",
+    "ios": "expo start --ios",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "start": "expo start",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@holdem/shared": "workspace:*",
+    "expo": "~56.0.8",
+    "expo-status-bar": "~56.0.4",
+    "react": "19.2.3",
+    "react-native": "0.85.3",
+    "socket.io-client": "^4.8.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@types/react": "^19.1.6"
+  }
+}

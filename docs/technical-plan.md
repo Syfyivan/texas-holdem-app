@@ -23,6 +23,7 @@ flowchart LR
 - `packages/game-engine`: 纯 TypeScript 牌局状态机，负责洗牌、发牌、盲注、下注轮、边池、结算。
 - `apps/server`: Socket.IO 房间服务，负责连接、加入/离开房间、广播个性化快照。
 - `apps/web`: React 牌桌 UI，负责房间入口、玩家座位、公共牌、操作区和行动日志。
+- `apps/mobile`: Expo / React Native 手机端，复用 `@holdem/shared` 协议和 Socket.IO 服务。
 
 ## 实时协议
 
@@ -69,12 +70,26 @@ flowchart LR
 
 - Web: Vercel、Netlify 或静态资源 CDN。
 - Server: Fly.io、Render、Railway 或自建容器。
+- Mobile: Expo Go 用于开发预览，正式分发建议使用 EAS Build 生成 iOS / Android 包。
 - WebSocket 横向扩容: Socket.IO Redis Adapter。
 - 灰度发布: 按房间分配服务实例，避免对局中途迁移状态。
+
+## 手机端方案
+
+手机端采用 Expo 托管工作流，原因：
+
+- 复用 React / TypeScript 技术栈，同时输出 iOS 和 Android。
+- Expo 官方支持 pnpm workspace monorepo，适合当前 `apps/*` 与 `packages/*` 结构。
+- 初期无需维护 `ios/`、`android/` 原生目录，正式发版前再通过 EAS Build 生成产物。
+
+真机开发注意事项：
+
+- 手机访问电脑服务端时不能使用 `localhost`，需要在 App 入口填电脑局域网地址。
+- WebSocket 服务端仍是唯一权威状态源，手机端只提交操作意图。
+- 后续如果加入推送、登录和支付类能力，应优先使用 Expo config plugins / EAS 方案管理原生配置。
 
 ## 安全与公平性
 
 - 服务端是唯一权威状态源，客户端只提交意图。
 - 服务端按玩家生成个性化快照，未摊牌前不下发他人手牌。
 - 后续应增加操作签名、请求频控、服务端日志和可验证洗牌方案。
-
