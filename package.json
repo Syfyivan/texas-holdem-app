@@ -1,0 +1,21 @@
+{
+  "name": "texas-holdem-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter @holdem/shared build && pnpm --filter @holdem/game-engine build && pnpm --parallel --filter @holdem/server --filter @holdem/web dev",
+    "lint": "pnpm typecheck",
+    "test": "pnpm --filter @holdem/game-engine test",
+    "typecheck": "pnpm --filter @holdem/shared build && pnpm --filter @holdem/game-engine build && pnpm --filter @holdem/server typecheck && pnpm --filter @holdem/web typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.24",
+    "prettier": "^3.5.3",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  },
+  "packageManager": "pnpm@7.33.7"
+}
